@@ -1,0 +1,7 @@
+<div class="export-wrapper">
+  <h3>Export Patient History PDF</h3>
+  <button (click)="exportPatientHistory()" [disabled]="loading">
+    {{ loading ? 'Exporting...' : 'Export PDF' }}
+  </button>
+  <p *ngIf="errorMessage" style="color:red">{{ errorMessage }}</p>
+</div>

@@ -1,0 +1,23 @@
+<h2>
+  {{ route.snapshot.paramMap.get('id') ? 'Edit Patient' : 'Add Patient' }}
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="savePatient()" class="patient-form">
+  <input formControlName="name" placeholder="Full Name" />
+  <input formControlName="age" type="number" placeholder="Age" />
+
+  <select formControlName="gender">
+    <option value="">Select Gender</option>
+    <option>Male</option>
+    <option>Female</option>
+  </select>
+
+  <input formControlName="phone" placeholder="Phone" />
+  <input formControlName="address" placeholder="Address" />
+  <input formControlName="bloodGroup" placeholder="Blood Group" />
+  <textarea formControlName="allergies" placeholder="Allergies"></textarea>
+
+  <button type="submit">
+    {{ route.snapshot.paramMap.get('id') ? 'Update Patient' : 'Add Patient' }}
+  </button>
+</form>

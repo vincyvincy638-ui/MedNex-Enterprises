@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: vincyj@96
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true

@@ -1,0 +1,17 @@
+<nav class="navbar">
+  <div class="logo">MedNex HMS</div>
+
+  <ul class="menu">
+    <li *ngFor="let m of filteredMenus">
+      <a [routerLink]="m.route" routerLinkActive="active">
+        {{ m.label }}
+      </a>
+    </li>
+  </ul>
+
+  <button class="logout-btn" (click)="logout()">Logout</button>
+</nav>
+
+<div class="content">
+  <router-outlet></router-outlet>
+</div>

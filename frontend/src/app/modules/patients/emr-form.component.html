@@ -1,0 +1,58 @@
+<div class="emr-container">
+  <h2>Patient EMR</h2>
+
+  <form [formGroup]="form" (ngSubmit)="saveEMR()">
+
+    <!-- Patient History -->
+    <div class="form-group">
+      <label for="history">History</label>
+      <textarea id="history" formControlName="history" placeholder="Patient medical history"></textarea>
+    </div>
+
+    <!-- Vitals -->
+    <fieldset class="vitals">
+      <legend>Vitals</legend>
+
+      <div class="form-group">
+        <label for="bp">Blood Pressure</label>
+        <input type="text" id="bp" formControlName="bp" placeholder="e.g. 120/80" formGroupName="vitals">
+      </div>
+
+      <div class="form-group">
+        <label for="pulse">Pulse</label>
+        <input type="number" id="pulse" formControlName="pulse" placeholder="Pulse rate" formGroupName="vitals">
+      </div>
+
+      <div class="form-group">
+        <label for="temp">Temperature (°C)</label>
+        <input type="number" id="temp" formControlName="temp" placeholder="Temperature" formGroupName="vitals">
+      </div>
+    </fieldset>
+
+    <!-- Allergies -->
+    <div class="form-group">
+      <label for="allergies">Allergies</label>
+      <textarea id="allergies" formControlName="allergies" placeholder="Known allergies"></textarea>
+    </div>
+
+    <!-- Medications -->
+    <div class="form-group">
+      <label for="medications">Medications</label>
+      <textarea id="medications" formControlName="medications" placeholder="Current medications"></textarea>
+    </div>
+
+    <!-- Diagnosis -->
+    <div class="form-group">
+      <label for="diagnosis">Diagnosis</label>
+      <textarea id="diagnosis" formControlName="diagnosis" placeholder="Diagnosis details"></textarea>
+    </div>
+
+    <!-- Notes -->
+    <div class="form-group">
+      <label for="notes">Notes</label>
+      <textarea id="notes" formControlName="notes" placeholder="Additional notes"></textarea>
+    </div>
+
+    <button type="submit" class="btn-submit">Save EMR</button>
+  </form>
+</div>

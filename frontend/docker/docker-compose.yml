@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: mednex-postgres
+    environment:
+      POSTGRES_DB: mednexdb
+      POSTGRES_USER: mednex
+      POSTGRES_PASSWORD: vincyj@96
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: mednex-backend
+    ports:
+      - "8081:8080"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/mednexdb
+      SPRING_DATASOURCE_USERNAME: mednex
+      SPRING_DATASOURCE_PASSWORD: mednex123
+
+  frontend:
+    build: ./frontend
+    container_name: mednex-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

@@ -1,0 +1,23 @@
+<h2>Patient Admission</h2>
+<form [formGroup]="form" (ngSubmit)="savePatient()">
+  <label>Name</label>
+  <input formControlName="name" type="text" />
+
+  <label>Age</label>
+  <input formControlName="age" type="number" />
+
+  <label>Gender</label>
+  <select formControlName="gender">
+    <option value="">Select</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+  </select>
+
+  <label>Phone</label>
+  <input formControlName="phone" type="text" />
+
+  <label>Address</label>
+  <textarea formControlName="address"></textarea>
+
+  <button type="submit">Save Patient</button>
+</form>

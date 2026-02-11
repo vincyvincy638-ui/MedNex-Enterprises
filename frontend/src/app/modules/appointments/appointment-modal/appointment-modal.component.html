@@ -1,0 +1,29 @@
+<div class="modal-backdrop">
+  <div class="modal">
+    <h3>{{ appointmentData ? 'Edit Appointment' : 'Add Appointment' }}</h3>
+    <form [formGroup]="appointmentForm" (ngSubmit)="save()">
+      <label>Patient:</label>
+      <select formControlName="patientId">
+        <option value="">Select Patient</option>
+        <option *ngFor="let p of patients" [value]="p.id">{{ p.name }}</option>
+      </select>
+
+      <label>Date:</label>
+      <input type="date" formControlName="date" />
+
+      <label>Time:</label>
+      <input type="time" formControlName="time" />
+
+      <label>Reason:</label>
+      <input type="text" formControlName="reason" />
+
+      <label>Duration (minutes):</label>
+      <input type="number" formControlName="duration" />
+
+      <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+      <button type="submit">{{ appointmentData ? 'Update' : 'Save' }}</button>
+      <button type="button" (click)="close()">Cancel</button>
+    </form>
+  </div>
+</div>

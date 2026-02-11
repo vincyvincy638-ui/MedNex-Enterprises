@@ -1,0 +1,28 @@
+<h2>Patients</h2>
+
+<div class="stats">
+  <div>Total Patients: {{ patients.length }}</div>
+  <div>Male: {{ maleCount }}</div>
+  <div>Female: {{ femaleCount }}</div>
+</div>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Gender</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let p of patients">
+    <td>{{ p.id }}</td>
+    <td>{{ p.name }}</td>
+    <td>{{ p.age }}</td>
+    <td>{{ p.gender }}</td>
+    <td>
+      <button (click)="download(p)">PDF</button>
+      <button (click)="deletePatient(p.id)">Delete</button>
+    </td>
+  </tr>
+</table>

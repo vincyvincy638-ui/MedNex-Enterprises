@@ -1,0 +1,12 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+
+@Component({
+  selector: 'app-receptionist-dashboard',
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: './receptionist-dashboard.component.html',
+  styleUrls: ['./receptionist-dashboard.component.css']
+})
+export class ReceptionistDashboardComponent {}

@@ -1,0 +1,30 @@
+<h2>Doctor Appointments</h2>
+
+<div class="msg" *ngIf="message">{{ message }}</div>
+
+<form [formGroup]="apptForm" (ngSubmit)="addAppt()" class="appt-form">
+  <input formControlName="patient" placeholder="Patient Name">
+  <input formControlName="date" type="datetime-local">
+  <input formControlName="reason" placeholder="Reason">
+  <button type="submit">Add Appointment</button>
+</form>
+
+<h3>Appointments List</h3>
+
+<table>
+  <tr>
+    <th>Patient</th>
+    <th>Date</th>
+    <th>Reason</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let a of appointments">
+    <td>{{ a.patient }}</td>
+    <td>{{ a.date | date:'short' }}</td>
+    <td>{{ a.reason }}</td>
+    <td>
+      <button class="cancel" (click)="cancelAppt(a.id!)">Cancel</button>
+    </td>
+  </tr>
+</table>
