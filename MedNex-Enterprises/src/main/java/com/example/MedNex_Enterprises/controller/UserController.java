@@ -3,6 +3,7 @@ package com.example.MedNex_Enterprises.controller;
 import com.example.MedNex_Enterprises.model.User;
 import com.example.MedNex_Enterprises.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,7 +22,7 @@ public class UserController {
     }
 
     @PostMapping
-    public User save(@RequestBody User user) {
+    public User save(@NonNull @RequestBody User user) {
         return repo.save(user);
     }
 }

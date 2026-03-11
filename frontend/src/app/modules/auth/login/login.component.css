@@ -1,58 +1,60 @@
+/* Full screen center */
 .login-container {
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(to right, #1976d2, #42a5f5);
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
 }
 
+/* Login card */
 .login-card {
-  background: white;
+  background: #ffffff;
   padding: 40px;
   width: 350px;
-  border-radius: 10px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-}
-
-h2 {
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
   text-align: center;
-  margin-bottom: 25px;
-  color: #1976d2;
 }
 
-.form-group {
-  margin-bottom: 18px;
+/* Title */
+.login-card h2 {
+  margin-bottom: 20px;
+  color: #1e3c72;
 }
 
-label {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 500;
-}
-
-input, select {
+/* Inputs */
+.login-card input {
   width: 100%;
-  padding: 8px;
-  border-radius: 6px;
+  padding: 12px;
+  margin: 10px 0;
   border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.3s;
 }
 
-button {
+.login-card input:focus {
+  border-color: #2a5298;
+  outline: none;
+  box-shadow: 0 0 5px rgba(42, 82, 152, 0.4);
+}
+
+/* Button */
+.login-card button {
   width: 100%;
-  padding: 10px;
-  background: #1976d2;
+  padding: 12px;
+  margin-top: 15px;
+  background-color: #1e3c72;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
+  font-size: 15px;
   cursor: pointer;
+  transition: 0.3s;
 }
 
-button:hover {
-  background: #0d47a1;
-}
-
-.error {
-  margin-top: 10px;
-  color: red;
-  text-align: center;
+.login-card button:hover {
+  background-color: #16325c;
+  transform: translateY(-2px);
 }

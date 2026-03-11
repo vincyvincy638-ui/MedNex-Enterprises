@@ -1,41 +1,34 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { AuthService } from 'src/app/core/services/auth.service';
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
-import { AuthService } from './auth.service';
 
 @Component({
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  template: `
-  <h2>Login</h2>
-  <form (ngSubmit)="login()">
-    <input [(ngModel)]="email" name="email" placeholder="Email" required />
-    <input [(ngModel)]="password" name="password" type="password" placeholder="Password" required />
-    <select [(ngModel)]="tenant" name="tenant">
-      <option value="hospitalA">Hospital A</option>
-      <option value="hospitalB">Hospital B</option>
-    </select>
-    <button type="submit">Login</button>
-  </form>
-  `
+  selector: 'app-login',
+  templateUrl: './login.component.html'
 })
 export class LoginComponent {
 
   email = '';
   password = '';
-  tenant = 'hospitalA';
+  tenant = '';
 
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(private authService: AuthService, private router: Router) {}
 
   login() {
-    this.auth.login({
+    const payload = {
       email: this.email,
       password: this.password
-    }).subscribe(res => {
-      this.auth.saveToken(res.token);
-      localStorage.setItem('tenant', this.tenant);
-      this.router.navigate(['/']);
+    };
+
+    this.authService.login(payload, this.tenant).subscribe({
+      next: (res: any) => {
+        localStorage.setItem('token', res.token);
+        localStorage.setItem('tenant', this.tenant);
+        this.router.navigate(['/dashboard']);
+      },
+      error: (err) => {
+        alert("Login Failed");
+      }
     });
   }
 }

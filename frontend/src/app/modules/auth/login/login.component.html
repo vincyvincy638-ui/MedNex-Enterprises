@@ -1,35 +1,11 @@
 <div class="login-container">
-  <form [formGroup]="loginForm" (ngSubmit)="submit()" class="login-card">
+  <div class="login-card">
+    <h2>MedNex Login</h2>
 
-    <h2>MedNex Enterprise HMS</h2>
+    <input type="text" placeholder="Tenant" [(ngModel)]="tenant" />
+    <input type="email" placeholder="Email" [(ngModel)]="email" />
+    <input type="password" placeholder="Password" [(ngModel)]="password" />
 
-    <div class="form-group">
-      <label>Username / Email</label>
-      <input type="text" formControlName="username" />
-    </div>
-
-    <div class="form-group">
-      <label>Password</label>
-      <input type="password" formControlName="password" />
-    </div>
-
-    <div class="form-group">
-      <label>Select Hospital (Tenant)</label>
-      <select formControlName="tenant">
-        <option value="">-- Select Hospital --</option>
-        <option *ngFor="let t of tenants" [value]="t.value">
-          {{ t.name }}
-        </option>
-      </select>
-    </div>
-
-    <button type="submit" [disabled]="loading">
-      {{ loading ? 'Logging in...' : 'Login' }}
-    </button>
-
-    <div class="error" *ngIf="error">
-      {{ error }}
-    </div>
-
-  </form>
+    <button (click)="login()">Login</button>
+  </div>
 </div>
